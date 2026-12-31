@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: If you use this work, please cite it as below.
+title: The harvests that never failed
+authors:
+  - family-names: Khlif
+    given-names: Mohamed Mahmoud
+date-released: 2026-12-31
+url: https://github.com/mahmoudkhlif/harvests-that-never-failed
+license: MIT

@@ -1,0 +1,89 @@
+result,estimate,std_error,n,countries
+records,515370,,,
+share official,0.6522,,,
+share E,0.1879,,,
+share I,0.1181,,,
+share X,0.0418,,,
+"within crop: fall, estimated",-0.0823,0.0053,135913.0,180.0
+"within crop: reported base, estimated",0.1297,,,
+"within crop: fall, imputed",-0.11,0.0072,78285.0,179.0
+"within crop: reported base, imputed",0.1367,,,
+collapses missing,8405.6819,389.9234,91630.0,
+"drought, cereals, reported | dry",-0.0699,0.0087,34909.0,168.0
+"drought timing, cereals, reported | dry-2",-0.0048,0.007,33644.0,168.0
+"drought timing, cereals, reported | dry-1",0.0014,0.0066,33644.0,168.0
+"drought timing, cereals, reported | dry",-0.0657,0.0086,33644.0,168.0
+"drought timing, cereals, reported | dry+1",0.0457,0.008,33644.0,168.0
+"drought timing, cereals, reported | dry+2",0.0173,0.008,33644.0,168.0
+"drought, cereals, guessed | dry",-0.0073,0.0122,3625.0,120.0
+"drought timing, cereals, guessed | dry-2",-0.0135,0.0085,3492.0,119.0
+"drought timing, cereals, guessed | dry-1",-0.011,0.0109,3492.0,119.0
+"drought timing, cereals, guessed | dry",-0.0085,0.0121,3492.0,119.0
+"drought timing, cereals, guessed | dry+1",-0.0051,0.0101,3492.0,119.0
+"drought timing, cereals, guessed | dry+2",0.0047,0.0126,3492.0,119.0
+"drought, cereals, everything | dry",-0.0633,0.0078,39928.0,168.0
+"drought timing, cereals, everything | dry-2",-0.005,0.0064,38416.0,168.0
+"drought timing, cereals, everything | dry-1",0.0003,0.0061,38416.0,168.0
+"drought timing, cereals, everything | dry",-0.0594,0.0077,38416.0,168.0
+"drought timing, cereals, everything | dry+1",0.0406,0.0074,38416.0,168.0
+"drought timing, cereals, everything | dry+2",0.0165,0.0073,38416.0,168.0
+"drought, cereals, estimated | dry",0.0006,0.0155,2572.0,104.0
+"drought, cereals, imputed | dry",-0.0232,0.0121,1053.0,77.0
+"gap, cereals | dry",-0.0696,0.0087,38534.0,168.0
+"gap, cereals | guess",0.0006,0.0084,38534.0,168.0
+"gap, cereals | dry x guess",0.0651,0.0143,38534.0,168.0
+"gap, own drought response, cereals | guess",-0.0004,0.0093,38534.0,168.0
+"gap, own drought response, cereals | dry x guess",0.0964,0.0376,38534.0,168.0
+"gap, from 1990, cereals | dry",-0.0821,0.0125,23648.0,168.0
+"gap, from 1990, cereals | guess",0.0104,0.012,23648.0,168.0
+"gap, from 1990, cereals | dry x guess",0.0605,0.0188,23648.0,168.0
+"drought, all crops, reported | dry",-0.0218,0.0041,247108.0,185.0
+"drought timing, all crops, reported | dry-2",-0.0021,0.0035,238079.0,185.0
+"drought timing, all crops, reported | dry-1",0.0016,0.0036,238079.0,185.0
+"drought timing, all crops, reported | dry",-0.022,0.0041,238079.0,185.0
+"drought timing, all crops, reported | dry+1",0.0073,0.0034,238079.0,185.0
+"drought timing, all crops, reported | dry+2",0.005,0.0033,238079.0,185.0
+"drought, all crops, guessed | dry",-0.0015,0.0019,84435.0,183.0
+"drought timing, all crops, guessed | dry-2",0.0021,0.0017,80573.0,183.0
+"drought timing, all crops, guessed | dry-1",0.0016,0.0017,80573.0,183.0
+"drought timing, all crops, guessed | dry",-0.0012,0.002,80573.0,183.0
+"drought timing, all crops, guessed | dry+1",0.0008,0.002,80573.0,183.0
+"drought timing, all crops, guessed | dry+2",0.0015,0.0022,80573.0,183.0
+"drought, all crops, everything | dry",-0.0165,0.0032,345448.0,186.0
+"drought timing, all crops, everything | dry-2",-0.0017,0.0028,332102.0,186.0
+"drought timing, all crops, everything | dry-1",0.002,0.0027,332102.0,186.0
+"drought timing, all crops, everything | dry",-0.0167,0.0032,332102.0,186.0
+"drought timing, all crops, everything | dry+1",0.0047,0.0026,332102.0,186.0
+"drought timing, all crops, everything | dry+2",0.004,0.0027,332102.0,186.0
+"drought, all crops, estimated | dry",-0.0028,0.0024,56227.0,182.0
+"drought, all crops, imputed | dry",0.0014,0.0021,28208.0,181.0
+"gap, all crops | dry",-0.0218,0.0042,331543.0,186.0
+"gap, all crops | guess",-0.0036,0.0028,331543.0,186.0
+"gap, all crops | dry x guess",0.0216,0.0043,331543.0,186.0
+"gap, own drought response, all crops | guess",-0.0018,0.0029,331543.0,186.0
+"gap, own drought response, all crops | dry x guess",0.0164,0.0063,331543.0,186.0
+"gap, from 1990, all crops | dry",-0.0258,0.0056,201095.0,186.0
+"gap, from 1990, all crops | guess",-0.0006,0.0039,201095.0,186.0
+"gap, from 1990, all crops | dry x guess",0.0244,0.0059,201095.0,186.0
+"silence, mean",0.3898,,,
+silence | dry,-0.0055,0.0047,10663.0,186.0
+silence | dry+1,-0.0072,0.0054,10663.0,186.0
+"silence, with politics | dry",-0.0016,0.0066,5888.0,174.0
+"silence, with politics | war",0.0304,0.0245,5888.0,174.0
+"silence, with politics | democracy",-0.0533,0.079,5888.0,174.0
+quits | dry,-0.0047,0.0043,9653.0,185.0
+quits | dry+1,0.0035,0.0045,9653.0,185.0
+"quits, with politics | dry",-0.0015,0.0058,5476.0,174.0
+"quits, with politics | war",0.0087,0.01,5476.0,174.0
+"quits, with politics | democracy",-0.0583,0.0309,5476.0,174.0
+"harvest, country median | dry",-0.028,0.0055,9383.0,185.0
+"witness, reported: UN collapse rate",0.1277,,8272.0,121.0
+"witness, reported: USDA collapse rate",0.1274,,8272.0,
+"witness, reported: correlation",0.692,,8272.0,
+"witness, guessed: UN collapse rate",0.0094,,213.0,31.0
+"witness, guessed: USDA collapse rate",0.0751,,213.0,
+"witness, guessed: correlation",0.0838,,213.0,
+"witness, guessed: gap, 5th percentile",0.0265,,,
+"witness, guessed: gap, 95th percentile",0.1072,,,
+"hungry people, all",675100000.0,,,
+"hungry people, most figures not official",286000000.0,,70.0,

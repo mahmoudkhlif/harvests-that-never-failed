@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The harvests that never failed</title>
+<meta name="description" content="When a country does not report its harvest, the United Nations fills in a number. The filled-in harvests almost never fail.">
+<style>
+@font-face{font-family:Fira;src:url(fira-sans-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Fira;src:url(fira-sans-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:Fira;src:url(fira-sans-latin-700-normal.woff2);font-weight:700}
+:root{--ink:#1d2a33;--soft:#5d6b75;--line:#d5dbdf;--red:#c8323c;--grey:#a9b4bd}
+*{box-sizing:border-box}
+body{margin:0;font:400 18px/1.6 Fira,Arial,sans-serif;color:var(--ink);background:#fff}
+main{max-width:1040px;margin:0 auto;padding:0 20px 80px}
+.text{max-width:660px;margin-left:auto;margin-right:auto}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.05;letter-spacing:-.02em;margin:64px 0 18px;font-weight:700;text-wrap:balance}
+.stand{font-size:clamp(19px,2.4vw,23px);line-height:1.45;margin:0 0 18px}
+.by{color:var(--soft);font-size:15px;margin:0 0 44px}
+h2{font-size:28px;line-height:1.2;margin:72px 0 14px;letter-spacing:-.01em}
+p{margin:0 0 18px}
+a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
+figure{margin:28px 0 34px}
+figure .t{font-weight:700;font-size:19px;line-height:1.3}
+figure .s{color:var(--soft);font-size:15px;line-height:1.4;margin-bottom:10px}
+figcaption{color:var(--soft);font-size:13px;line-height:1.45;margin-top:8px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:Fira,Arial,sans-serif;fill:var(--ink)}
+button{font:500 16px Fira,Arial,sans-serif;cursor:pointer;color:var(--ink)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.big{display:block;margin:0 0 14px;padding:14px 22px;background:var(--red);color:#fff;border:0;border-radius:3px;font-size:18px}
+.big:hover{background:#a92630}
+.bar{display:flex;gap:16px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.bar input{flex:1;min-width:160px;accent-color:var(--ink)}
+.bar b{font-size:22px;font-variant-numeric:tabular-nums;width:56px}
+.play{background:#fff;border:1px solid var(--ink);border-radius:3px;padding:7px 16px}
+.mapwrap{display:grid;grid-template-columns:1fr 250px;gap:28px;align-items:start}
+#map path{stroke:#8d99a2;stroke-width:.5;transition:fill .9s;cursor:pointer}
+#map path:hover,#map path.on{stroke:var(--red);stroke-width:1.6}
+#card{border-top:3px solid var(--ink);padding-top:10px;font-size:15px;line-height:1.45;min-height:290px}
+#card strong{display:block;font-size:20px;line-height:1.2;margin-bottom:8px}
+#card .n{font-size:30px;font-weight:700;line-height:1.1;display:block;margin-top:12px}
+#card .r{color:var(--red)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pick{background:#fff;border:1px solid var(--line);border-radius:3px;padding:14px;text-align:left}
+.pick:hover:enabled{border-color:var(--ink)}
+.pick:disabled{cursor:default}
+.pick.g{border:2px solid var(--red)}.pick.r{border:2px solid var(--ink)}
+.lab{display:block;min-height:46px;font-size:15px;line-height:1.45;font-weight:400}
+#say{min-height:56px;margin:12px 0 8px}
+.small{font-size:15px;color:var(--soft)}
+@media(max-width:760px){.wide{overflow-x:auto}.wide svg{min-width:560px}.mapwrap{grid-template-columns:1fr}#card{min-height:0}.pair{gap:8px}.pick{padding:8px}h2{margin-top:54px}}
+@media(prefers-reduced-motion:reduce){#map path{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<header class="text">
+<h1>The harvests that never failed</h1>
+<p class="stand">When a country does not report its harvest, the United Nations fills in a number. I compared the filled-in harvests with the reported ones. The filled-in ones almost never fail.</p>
+<p class="by">Mohamed Mahmoud Khlif, December 2026. <a href="https://github.com/mahmoudkhlif/harvests-that-never-failed">Data, code and proofs</a></p>
+</header>
+
+<figure>
+<button class="big" id="toggle" aria-pressed="false">Show only what was reported</button>
+<div class="mapwrap">
+<div>
+<svg id="map" viewBox="0 0 960 470" role="img" aria-label="World map of the share of crop figures reported by governments"></svg>
+<div class="bar"><b id="yr">2024</b><input id="year" type="range" min="0" max="21" value="21" aria-label="Year"><button class="play" id="play">Play</button></div>
+</div>
+<div id="card" aria-live="polite"></div>
+</div>
+<figcaption>Darker means more of a country's crop figures came from an official source. Every crop counts once, large or small, so a country can report its wheat and still look pale. Dotted grey: no figures for today's borders. Click a country.<br>Source: FAOSTAT, crops of at least 1,000 tonnes.</figcaption>
+</figure>
+
+<div class="text">
+<p>The world's food statistics look complete. Every country has a harvest, every year, for every crop. A third of those numbers have no official source. The UN's Food and Agriculture Organization (FAO) estimated them, imputed them with a formula or borrowed them from another agency, and it says so in a small letter beside each figure.</p>
+<p>Most people who download the file never look at the letter. This page is about what happens when you do.</p>
+
+<h2>Can you spot the one nobody reported?</h2>
+<p>Both lines show 25 years of harvests of the same crop, 1995 to 2019. One was reported by a government every year. The other was filled in every year. The eight pairs were drawn at random by the code.</p>
+</div>
+<figure class="text">
+<div class="t" id="qt"></div><div class="s">Harvest, average of the period = 100. Click the one you think was filled in.</div>
+<div class="pair" id="pair"></div>
+<div id="say" aria-live="polite"></div>
+<button class="play" id="next" hidden>Next pair</button>
+</figure>
+
+<div class="text">
+<h2>Collapses disappear</h2>
+<p>A reported harvest falls by a fifth or more in about one year out of eight. An imputed harvest does so in one year out of sixty.</p>
+</div>
+<figure class="text"><div class="t">The formula has hardly ever seen a bad year</div><div class="s">Share of years when a harvest fell by 20% or more, by where the figure came from</div><div class="wide"><svg id="c1" viewBox="0 0 660 190"></svg></div><figcaption>367,168 pairs of consecutive years with the same source, 158 crops, 1961 to 2024. Source: FAOSTAT.</figcaption></figure>
+<div class="text">
+<p>Perhaps those countries simply grow steadier crops. So I compared each crop only with itself, in the same country, between its reported years and its filled-in years. The gap stays: 8 percentage points for estimated figures and 11 for imputed ones. If the filled-in years were as risky as the reported years of the same crop, about 8,400 collapses are missing from the file.</p>
+
+<h2>Rain stops mattering</h2>
+<p>Drought is a cleaner test, because nobody at a statistics office decides how much it rains. In a drought year, reported cereal harvests fall by almost 7% and recover much of it the year after. Filled-in harvests carry on as if the sky had done nothing.</p>
+</div>
+<figure class="text"><div class="t">The same drought, seen through two kinds of number</div><div class="s">Change in cereal harvests around a drought year, %, compared with a normal year</div><div class="wide"><svg id="c2" viewBox="0 0 660 330"></svg></div><figcaption>Bands show 95% confidence intervals. Each crop is compared with its own average, after removing what happened worldwide that year. Drought: national rainfall more than one standard deviation below its local average. Sources: FAOSTAT; CRU rainfall, World Bank Climate Knowledge Portal.</figcaption></figure>
+<div class="text">
+<p>Across all crops the drop is 2.2% in reported figures and 0.15% in filled-in ones, which cannot be told apart from zero.</p>
+
+<h2>I expected a cover-up</h2>
+<p>I started with a suspicion from game theory. A government with a failed harvest could stay quiet, knowing the gap would be filled with something respectable. Silence would then be the cheapest way to hide bad news, and drought should make governments go silent.</p>
+<p>It does not. Drought clearly hurts harvests and leaves reporting where it was. Governments stay silent in good years and bad years alike.</p>
+</div>
+<figure class="text"><div class="t">Drought moves the harvest and leaves the reporting alone</div><div class="s">Effect of a drought year, with 95% confidence interval</div><div class="wide"><svg id="c3" viewBox="0 0 660 200"></svg></div><figcaption>Harvest: the country's median crop, %. Reporting: share of its crops with no official figure, percentage points. Country and year effects removed.</figcaption></figure>
+<div class="text">
+<p>That is the uncomfortable part. Nobody has to hide anything. A filled-in number is a sensible guess at a normal year, and a file full of sensible guesses has no disasters in it. The theory makes a prediction with nothing left to adjust: if silence is innocent, the file should keep exactly the reported share of the true drought effect. For all crops that means 72%, and the data say 76%. For cereals it means 87%, and the data say 91%.</p>
+
+<h2>A second witness</h2>
+<p>The US Department of Agriculture makes its own estimates of wheat and maize. Where governments report, both agencies see a collapse in 12.8% and 12.7% of years. Where the UN filled in the number, the UN sees a collapse in 0.9% of years and the US sees one in 7.5%. This covers only 213 harvests in 31 countries, so it supports the finding and could not carry it alone.</p>
+
+<h2>The least known places look the safest</h2>
+<p>In 70 countries, most crop figures since 2020 have no official source. By the UN file, their harvests collapse less often than everybody else's. In the years when those same countries did report, they were about as fragile as the rest.</p>
+</div>
+<figure class="text"><div class="t">Silence reads as stability</div><div class="s">Share of years when a harvest fell by 20% or more</div><div class="wide"><svg id="c4" viewBox="0 0 660 270"></svg></div><figcaption>Countries grouped by whether most crop figures in 2020 to 2024 had no official source. Collapse rates use all years since 1961. Source: FAOSTAT.</figcaption></figure>
+<div class="text">
+<p>About four in ten of the world's undernourished people live in those 70 countries. They include Nigeria, the Democratic Republic of the Congo, Ethiopia and Tanzania. China is on the list too, for its smaller crops, and the share is the same without it. Anyone who measures food risk from this file, for insurance, for aid or for a climate model, will find the least risk where the least is known.</p>
+<p>Some researchers know this and remove the filled-in values first, as <a href="https://doi.org/10.1038/s41467-024-51555-8">one 2024 study of crop forecasts</a> did. Others do not mention them, including <a href="https://doi.org/10.5194/esd-17-151-2026">a 2026 study</a> that used the file to find every country's worst harvest shock.</p>
+
+<h2>How sure is this?</h2>
+<p><strong>What is solid.</strong> The gap appears whether a collapse means a fall of 10%, 20%, 30% or 50%. It appears in every decade, for cereals, for the largest crops, and when a crop is compared only with itself.</p>
+<p><strong>What is weaker.</strong> The figure of 8,400 missing collapses assumes filled-in years were as risky as reported ones. The US numbers suggest a somewhat smaller gap. The cereal result for computer-imputed figures alone is imprecise, with 1,053 observations.</p>
+<p><strong>What this does not show.</strong> Reported figures can be wrong too, and some governments may polish them. A calendar year of national rainfall is a rough measure of drought. By weight, 97% of the world's cereal since 2020 is officially reported, so global totals are barely affected. The problem sits in small and poor countries.</p>
+<p class="small">FAO publishes the source of every figure, which is what makes this possible. The full method, results and proofs are in the <a href="https://github.com/mahmoudkhlif/harvests-that-never-failed">repository</a>.</p>
+</div>
+</main>
+<script src="map.js"></script><script src="data.js"></script><script src="page.js"></script>
+</body>
+</html>
